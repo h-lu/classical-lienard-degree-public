@@ -1,26 +1,20 @@
-# Relative return gaps in classical Liénard systems
+# Classical Liénard systems: a 7/2 lower bound for hyperbolic limit cycles
 
-**Haibo Lu**, Shanghai Institute of Technology. [Zenodo preprint and permanent archive](https://doi.org/10.5281/zenodo.24517779) · [GitHub release v1.0.0](https://github.com/h-lu/classical-lienard-degree-public/releases/tag/v1.0.0).
+**Haibo Lu** · Shanghai Institute of Technology · [ORCID](https://orcid.org/0000-0000-2717-5968)
 
-This repository accompanies the preprint *Relative return gaps and a 7/2 asymptotic lower bound for hyperbolic limit cycles in classical Liénard systems*. It contains the signed article, its electronic supplement, editable LaTeX, and the exact inputs and programs needed to replay the finite checks.
+[**Read the preprint (PDF)**](main.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24517779) · [Lean 4 proof](formalization/) · [GitHub release v1.0.0](https://github.com/h-lu/classical-lienard-degree-public/releases/tag/v1.0.0)
 
-## Problem and main result
+This repository accompanies *Relative return gaps and a 7/2 asymptotic lower bound for hyperbolic limit cycles in classical Liénard systems*. It includes the preprint, supplementary low-degree results, numerical certificates, and a Lean 4 formalization of the main theorem.
 
-The paper studies the classical Liénard equation with linear restoring force, written as the planar system
+## Main theorem
+
+For every integer $n\ge14$, a nonempty open subset of exact-degree-$n$ classical Lienard systems has at least $\lceil(7n-48)/2\rceil$ distinct hyperbolic limit cycles **in each system**. The open set contains rational coefficient vectors. The asymptotic lower bound per degree is $7/2$ in the liminf.
 
 ```math
 \dot{x}=y-F(x),\qquad \dot{y}=-x,\qquad F(x)=\sum_{j=1}^{n}a_jx^j,\quad a_n\ne0.
 ```
 
-Here **n is the exact degree of the primitive F**. The damping polynomial F′ has degree n−1. The budget is polynomial degree, not the number of nonzero terms. A hyperbolic cycle has a transverse return multiplier different from one.
-
-**Theorem 1.1.** For each integer n ≥ 14 there is a nonempty open set of exact-degree coefficient vectors such that every field in that set has at least
-
-```math
-L(n)=\left\lceil\frac{7n-48}{2}\right\rceil
-```
-
-geometrically distinct hyperbolic limit cycles in the **same** field. The open set contains rational coefficient vectors. This is a constructive lower bound, with asymptotic coefficient 7/2; it does not assert a maximum number of cycles.
+The budget is the exact degree of $F$; the damping polynomial $F'$ has degree $n-1$. A hyperbolic limit cycle has a transverse return multiplier different from one.
 
 ### Low degrees and the degree-twelve results
 
@@ -60,8 +54,22 @@ cd classical-lienard-degree
 
 The same `./reproduce.sh` works at the root of a Git clone. It verifies the scientific inventory, builds the article and supplement, regenerates the certificate archive, and compares four replay transcripts. See [build instructions](source/BUILD.md) for prerequisites and the reference TeX version. Other TeX distributions can change PDF bytes without changing the mathematical output.
 
+## Verify the main theorem in Lean 4
+
+[Read the Lean statement and replay instructions](formalization/README.md) · [Open the proof of Theorem 1.1](formalization/ClassicalLienard/MainTheorem.lean)
+
+```sh
+bash formalization/check.sh
+```
+
+The Lean proof covers the general exact-degree main theorem, not every result in the preprint and electronic supplement. For GitHub verification, open [Lean proofs](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml) and choose **Run workflow**. No push, pull request or merge starts the proof check.
+
+[![Lean proofs (latest manual run on main)](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml?query=branch%3Amain+event%3Aworkflow_dispatch)
+
 ## Citation and reuse
 
 Lu, Haibo (2026). *Relative return gaps and a 7/2 asymptotic lower bound for hyperbolic limit cycles in classical Liénard systems*. Zenodo. [doi:10.5281/zenodo.24517779](https://doi.org/10.5281/zenodo.24517779). Machine-readable metadata: [CITATION.cff](CITATION.cff). Cite the Zenodo DOI for the preprint and the release tag when referring to a particular GitHub snapshot.
 
 The article, electronic supplement, original certificate inputs and outputs, and original reproducibility source mirror the public Zenodo package under [CC BY 4.0](LICENSE). External dependencies retain their own licenses.
+
+**Keywords:** classical Lienard equation; hyperbolic limit cycles; planar polynomial vector fields; exact degree; return maps; Lean 4 formalization.
