@@ -1,0 +1,10 @@
+name = "classicalLienard"
+version = "0.1.0"
+defaultTargets = ["ClassicalLienard"]
+
+[[require]]
+name = "sparseLienard"
+path = ".deps/sparse"
+
+[[lean_lib]]
+name = "ClassicalLienard"
