@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Hyperbolic limit cycles of classical Liénard systems at exact degree
+  description: For x′ = y − F(x), y′ = −x, fix the exact degree n of the polynomial F with F(0) =
+    0. For each n ≥ 14 a nonempty open set in the full n-dimensional real coefficient space contains
+    a rational vector and consists of fields with at least ⌈(7n − 48)/2⌉ geometrically distinct hyperbolic
+    limit cycles. The lower limit of the exact-degree hyperbolic supremum divided by n is at least
+    7/2. At degrees 8, 10, 11, 12 and 13, the octic construction gives nonempty open families with
+    at least 9, 10, 15, 18 and 22 cycles, respectively.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+sources:
+- title: Relative return gaps and a 7/2 asymptotic lower bound for hyperbolic limit cycles in classical
+    Liénard systems
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://doi.org/10.5281/zenodo.24517779
+  location: Main article, Theorem 1.1 and Corollary 1.2, pp. 1–2
+  relationship: formalizes
+  note: Frozen manuscript in https://github.com/h-lu/classical-lienard-degree-public/blob/ec43824d5f217a7e8c94aebed1d9012cc738694a/main.pdf
+  license: CC-BY-4.0
+related_formalizations:
+- id: https://github.com/h-lu/classical-lienard-degree-public/tree/ec43824d5f217a7e8c94aebed1d9012cc738694a/formalization
+  relationship: adapts
+  note: The exact public proof ported here. Its imported proof modules are included as source.
+- id: https://github.com/h-lu/sparse-lienard-limit-cycles-public/tree/4e9ba4e92903b9da9080b82d56e260a2eeecbe8e/formalization
+  relationship: builds-on
+  note: The 212 sparse modules and two return-tool files of the original dependency. The final sparse
+    theorem is absent.
+- id: https://github.com/h-lu/hilbert-numbers-quartic-lower-bound/tree/73b99b9b0e9de810eb5eb2ce2385637cd2f86519/formalization
+  relationship: builds-on
+  note: PlanarDynamics.FirstReturn and SmoothFirstReturn, via the frozen vendor copy.
+- id: https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/tree/45c42d03ac134216ecc9f448831e73edfd129331
+  relationship: builds-on
+  note: The 39 imported modules after the original Lean 4.36 compatibility patch. Includes physical
+    orbit predicates, solution dependence, isolation and Floquet results.
+classification:
+  arxiv:
+  - math.DS
+  msc2020:
+  - 34C07
+status:
+  scope: Theorem 1.1 and Corollary 1.2 of the main article. Other results and the low-degree supplement,
+    including its separate degree-12 bound of 19, are outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: LienardDegree.theorem_1_1
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: LienardDegree.corollary_1_2
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI 6.2 Astra
+    framework: Codex
+    tool_setup: The source article reports help with constructions, proofs, reproducibility code
+      and manuscript revision.
+  - method: other
+    models:
+    - Google Gemini 4 Carbon
+    tool_setup: The article reports criticism of arguments, presentation and references.
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI Codex
+    tool_setup: Compatibility port, statement extraction, Lean adapters, packaging and local verification
+      scripts. The model label is the operator's specification for this migration.
+  - method: other
+    tool_setup: Lean tactics and Mathlib as present in the original proofs. The original automation
+      history beyond the published record is not reconstructed.
+  notes: The article's AI disclosure concerns manuscript preparation. It does not attribute individual
+    Lean declarations to particular tools. The migration preserves the earlier proofs.
+fidelity:
+  divergences: The coordinates are indexed by integers 1 through n. The ceiling uses the natural
+    ceiling on a positive real argument over the asserted range. The corollary retains OpenCycles
+    without adding a rational-vector clause. Both results are direct applications of the original
+    declarations under definitionally equal names.
+review:
+  status: self-assessed
+  notes: The packaging agent checked the scope against the frozen paper and Lean sources. No separate
+    human review or source-author endorsement of this package is claimed.
+alignment:
+- source: Theorem 1.1
+  declaration: LienardDegree.theorem_1_1
+  original_entries: ClassicalLienard.main_theorem
+- source: Corollary 1.2
+  declaration: LienardDegree.corollary_1_2
+  original_entries: ClassicalLienard.octic_low_degrees

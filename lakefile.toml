@@ -1,0 +1,29 @@
+name = "classicalLimitCycles"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Hilbert16"
+roots = ["Hilbert16", "Paper", "Analysis"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "QuarticReturnTools"
+roots = ["PlanarDynamics.FirstReturn", "SmoothFirstReturn"]
+
+[[lean_lib]]
+name = "SparseLienard"
+
+[[lean_lib]]
+name = "ClassicalLienard"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
