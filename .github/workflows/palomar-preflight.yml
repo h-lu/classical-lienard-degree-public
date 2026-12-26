@@ -1,0 +1,17 @@
+name: Palomar full mechanical preflight
+on:
+  push:
+    branches: [palomar-classical-preflight-20261226]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: h-lu/classical-lienard-degree-public
+      commit: fdd70c5c2fbb5c2d5ce211eaf5b2b3f6aa6eb8cc
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: clas20261226
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
