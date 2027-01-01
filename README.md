@@ -1,5 +1,9 @@
 # Classical Liénard systems: a 7/2 lower bound for hyperbolic limit cycles
 
+[![Lean proofs (latest manual run on main)](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml?query=branch%3Amain+event%3Aworkflow_dispatch)
+
+**Formalization scope:** Theorem 1.1 and Corollary 1.2 passed the official proof-only preflight at its historical exact revision; the main branch manual CI badge is separate. [Official run](https://github.com/h-lu/classical-lienard-degree-public/actions/runs/51924535312).
+
 **Haibo Lu** · Shanghai Institute of Technology · [ORCID](https://orcid.org/0000-0000-2717-5968)
 
 [**Read the preprint (PDF)**](main.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24517779) · [Lean 4 proof](formalization/) · [GitHub release v1.0.0](https://github.com/h-lu/classical-lienard-degree-public/releases/tag/v1.0.0)
@@ -64,7 +68,7 @@ bash formalization/check.sh
 
 The Lean proof covers the general exact-degree main theorem, not every result in the preprint and electronic supplement. For GitHub verification, open [Lean proofs](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml) and choose **Run workflow**. No push, pull request or merge starts the proof check.
 
-[![Lean proofs (latest manual run on main)](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/h-lu/classical-lienard-degree-public/actions/workflows/lean.yml?query=branch%3Amain+event%3Aworkflow_dispatch)
+
 
 ## Citation and reuse
 
